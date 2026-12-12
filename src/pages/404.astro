@@ -1,0 +1,104 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Footer from "../components/Footer.astro";
+
+// One page for both languages: the 404 has no URL of its own to localise.
+---
+
+<Layout lang="fr" title="Page introuvable, Lehmora Labs" description="Cette page n’existe pas sur lehmora.com." noindex>
+	<a class="skip-link" href="#main">Aller au contenu</a>
+	<SiteHeader lang="fr" />
+	<main id="main" class="frame missing">
+		<div class="missing__sheet">
+			<p class="missing__code" aria-hidden="true">404</p>
+			<h1>Cette page n’est pas dans le registre.</h1>
+			<p class="missing__text">Le lien est peut-être ancien, ou mal recopié.</p>
+			<p class="missing__text" lang="en">This page is not in the register. The link may be old or mistyped.</p>
+
+			<dl class="missing__line" aria-hidden="true">
+				<dt>Pages trouvées à cette adresse</dt>
+				<dd>0</dd>
+			</dl>
+
+			<div class="missing__actions">
+				<a class="btn btn--solid" href="/">Retour à l’accueil</a>
+				<a class="arrow-link" href="/en/" lang="en">English home page <span aria-hidden="true">→</span></a>
+			</div>
+		</div>
+	</main>
+	<Footer lang="fr" />
+</Layout>
+
+<style>
+	/* Short page: keep the footer at the bottom of the screen. */
+	.missing {
+		min-height: calc(100dvh - var(--header-h) - 20rem);
+		padding-block: 4rem 6rem;
+	}
+
+	.missing__sheet {
+		max-width: 40rem;
+	}
+
+	.missing__code {
+		font-family: var(--font-mono);
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		color: var(--color-ink-2);
+	}
+
+	h1 {
+		margin-top: 1rem;
+		font-size: 2.25rem;
+		line-height: 2.5rem;
+		font-weight: 700;
+		font-stretch: 75%;
+		letter-spacing: -0.012em;
+	}
+
+	.missing__text {
+		margin-top: 1rem;
+		font-family: var(--font-serif);
+		font-size: 1.125rem;
+		line-height: 1.75rem;
+		color: var(--color-ink-2);
+	}
+
+	.missing__text + .missing__text {
+		margin-top: 0.5rem;
+		font-size: 1rem;
+		line-height: 1.5rem;
+	}
+
+	/* A ledger line that totals to zero, closed by a double rule. */
+	.missing__line {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 2.5rem;
+		padding-block: 0.75rem;
+		border-top: 1.5px solid var(--color-ink);
+		border-bottom: 3px double var(--color-ink);
+		font-weight: 600;
+	}
+
+	.missing__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
+		margin-top: 2.5rem;
+	}
+
+	@media (min-width: 64rem) {
+		.missing {
+			padding-block: 6rem;
+		}
+
+		h1 {
+			font-size: 3rem;
+			line-height: 1;
+		}
+	}
+</style>
