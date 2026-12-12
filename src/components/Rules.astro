@@ -45,10 +45,10 @@ const t = getDict(lang).rules;
 <style>
 	.intro {
 		max-width: 40rem;
-		margin-top: 1.75rem;
+		margin-top: 1.5rem;
 		font-family: var(--font-serif);
-		font-size: 1.12rem;
-		line-height: 1.65;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
 		color: var(--color-ink-2);
 	}
 
@@ -73,15 +73,15 @@ const t = getDict(lang).rules;
 	.rule {
 		display: grid;
 		gap: 0.75rem;
-		padding-block: 1.4rem;
+		padding-block: 1.5rem;
 		border-bottom: 1px solid var(--color-rule);
 	}
 
 	.rule__dispute {
 		font-family: var(--font-serif);
-		font-style: italic;
-		font-size: 1.2rem;
-		line-height: 1.4;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
+		font-weight: 500;
 		font-variation-settings: "opsz" 24;
 	}
 
@@ -95,13 +95,13 @@ const t = getDict(lang).rules;
 
 	.rule__body p {
 		max-width: 34rem;
-		line-height: 1.55;
+		color: var(--color-ink-2);
 	}
 
 	.rule__body code {
 		display: inline-block;
-		margin-top: 0.6rem;
-		padding: 0.1rem 0.45rem;
+		margin-top: 0.5rem;
+		padding: 0.125rem 0.5rem;
 		background: var(--color-sheet);
 		border: 1px solid var(--color-rule);
 		color: var(--color-green);
@@ -109,7 +109,8 @@ const t = getDict(lang).rules;
 
 	.source {
 		margin-top: 1.5rem;
-		font-size: 0.9rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		color: var(--color-ink-2);
 	}
 
@@ -118,26 +119,28 @@ const t = getDict(lang).rules;
 		.rule {
 			grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
 			column-gap: 2.5rem;
+			align-items: start;
 		}
 
 		.rules__head {
 			display: grid;
-			padding-block: 0.6rem;
+			padding-block: 0.5rem;
 			border-bottom: 1px solid var(--color-rule-strong);
-			font-size: 0.85rem;
+			font-size: 0.75rem;
+			line-height: 1rem;
 			font-weight: 600;
 			color: var(--color-ink-2);
 		}
 
 		.rule {
-			padding-block: 1.6rem;
+			padding-block: 1.5rem;
 		}
 
 		/* Vertical ruling between the two columns, like a two-column journal. */
 		.rule__body,
 		.rules__head span:last-child {
-			padding-left: 1.25rem;
-			margin-left: -1.25rem;
+			padding-left: 1.5rem;
+			margin-left: -1.5rem;
 			border-left: 1px solid var(--color-rule);
 		}
 	}

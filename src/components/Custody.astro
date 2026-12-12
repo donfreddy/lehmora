@@ -61,10 +61,10 @@ const t = getDict(lang).custody;
 <style>
 	.prose {
 		max-width: 40rem;
-		margin-top: 2.25rem;
+		margin-top: 2rem;
 		font-family: var(--font-serif);
-		font-size: 1.12rem;
-		line-height: 1.68;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
 		color: var(--color-ink);
 	}
 
@@ -72,23 +72,24 @@ const t = getDict(lang).custody;
 	.reasons {
 		display: grid;
 		gap: 0;
-		margin-top: 2.75rem;
+		margin-top: 3rem;
 		border-top: 1.5px solid var(--color-ink);
 	}
 
 	.reasons li {
-		padding: 1.1rem 0;
+		padding: 1rem 0;
 		border-bottom: 1px solid var(--color-rule);
 	}
 
 	.reasons h3 {
+		font-size: 1.125rem;
+		line-height: 1.75rem;
 		font-weight: 700;
 		font-stretch: 85%;
-		font-size: 1.1rem;
 	}
 
 	.reasons p {
-		margin-top: 0.35rem;
+		margin-top: 0.25rem;
 		color: var(--color-ink-2);
 	}
 
@@ -112,19 +113,19 @@ const t = getDict(lang).custody;
 		max-width: 40rem;
 		margin-top: 2rem;
 		font-family: var(--font-serif);
-		font-size: 1.05rem;
-		line-height: 1.65;
+		font-size: 1rem;
+		line-height: 1.5rem;
 		color: var(--color-ink-2);
 	}
 
 	.flows {
 		display: grid;
-		gap: 1.25rem;
+		gap: 1.5rem;
 		margin-top: 3rem;
 	}
 
 	.flow-card {
-		padding: 1.25rem 1.25rem 1rem;
+		padding: 1.5rem 1.5rem 1rem;
 		background: var(--color-sheet);
 		border: 1px solid var(--color-rule-strong);
 	}
@@ -132,12 +133,11 @@ const t = getDict(lang).custody;
 	.flow-card__title {
 		font-weight: 700;
 		font-stretch: 85%;
-		font-size: 1.05rem;
 	}
 
 	.flow-card__held {
-		margin-top: 1.1rem;
-		padding-top: 0.7rem;
+		margin-top: 1rem;
+		padding-top: 0.75rem;
 		border-top: 1px solid var(--color-rule);
 		font-weight: 700;
 		color: var(--color-green);
@@ -152,7 +152,7 @@ const t = getDict(lang).custody;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		margin-top: 1.1rem;
+		margin-top: 1rem;
 	}
 
 	.node,
@@ -160,19 +160,21 @@ const t = getDict(lang).custody;
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		gap: 0.15rem;
-		padding: 0.7rem 0.85rem;
+		gap: 0.125rem;
+		padding: 0.75rem;
 		background: var(--color-paper);
 		border: 1.5px solid var(--color-ink);
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		font-weight: 600;
-		font-size: 0.95rem;
 		text-align: center;
 	}
 
 	.node span,
 	.registry span {
 		font-weight: 400;
-		font-size: 0.84rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
 		color: var(--color-ink-2);
 	}
 
@@ -221,7 +223,8 @@ const t = getDict(lang).custody;
 	}
 
 	.edge__label {
-		font-size: 0.84rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
 		color: var(--color-ink-2);
 	}
 
@@ -245,12 +248,11 @@ const t = getDict(lang).custody;
 			position: absolute;
 			left: 0.25rem;
 			right: 0.25rem;
-			bottom: calc(100% + 0.4rem);
-			line-height: 1.3;
+			bottom: calc(100% + 0.5rem);
 		}
 
 		.flow {
-			margin-top: 2.25rem;
+			margin-top: 2.5rem;
 		}
 
 		.edge__line {
@@ -282,7 +284,7 @@ const t = getDict(lang).custody;
 			grid-column: 3;
 			grid-row: 2;
 			position: relative;
-			margin-top: 2.25rem;
+			margin-top: 2.5rem;
 		}
 
 		.registry::before {
@@ -290,7 +292,7 @@ const t = getDict(lang).custody;
 			position: absolute;
 			left: 50%;
 			bottom: 100%;
-			height: 2.25rem;
+			height: 2.5rem;
 			border-left: 1.5px dashed var(--color-green);
 		}
 	}

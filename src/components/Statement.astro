@@ -10,7 +10,7 @@ const t = getDict(lang).statement;
 ---
 
 <section class="statement">
-	<div class="frame statement__inner">
+	<div class="frame statement__inner" data-reveal>
 		<blockquote>
 			<p class="statement__first">{t.first}</p>
 			<p class="statement__second">{t.second}</p>
@@ -25,7 +25,7 @@ const t = getDict(lang).statement;
 	}
 
 	.statement__inner {
-		padding-block: clamp(4.5rem, 10vw, 8rem);
+		padding-block: 5rem 6rem;
 	}
 
 	blockquote {
@@ -34,9 +34,9 @@ const t = getDict(lang).statement;
 
 	.statement__first {
 		font-family: var(--font-serif);
-		font-size: clamp(1.9rem, 1.1rem + 3.2vw, 3.6rem);
+		font-size: 1.875rem;
+		line-height: 2.25rem;
 		font-weight: 400;
-		line-height: 1.15;
 		letter-spacing: -0.012em;
 		text-wrap: balance;
 		font-variation-settings: "opsz" 60;
@@ -44,14 +44,28 @@ const t = getDict(lang).statement;
 
 	.statement__second {
 		max-width: 34rem;
-		margin-top: 1.75rem;
-		font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+		margin-top: 1.5rem;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
 		color: color-mix(in srgb, var(--color-paper) 75%, transparent);
+	}
+
+	@media (min-width: 40rem) {
+		.statement__first {
+			font-size: 2.25rem;
+			line-height: 2.5rem;
+		}
 	}
 
 	@media (min-width: 60rem) {
 		.statement__inner {
+			padding-block: 6rem;
 			padding-left: calc(var(--gutter) + var(--margin-col) + 3rem + 3px);
+		}
+
+		.statement__first {
+			font-size: 3rem;
+			line-height: 1;
 		}
 	}
 </style>

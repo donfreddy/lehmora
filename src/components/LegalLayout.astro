@@ -33,21 +33,30 @@ const { title, updated } = Astro.props;
 	}
 
 	.legal__back {
-		font-size: 0.95rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		color: var(--color-ink-2);
 	}
 
 	h1 {
 		margin-top: 1.5rem;
-		font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem);
-		font-weight: 780;
+		font-size: 2.25rem;
+		line-height: 2.5rem;
+		font-weight: 700;
 		font-stretch: 75%;
-		line-height: 1.04;
+	}
+
+	@media (min-width: 64rem) {
+		h1 {
+			font-size: 3rem;
+			line-height: 1;
+		}
 	}
 
 	.legal__updated {
 		margin-top: 0.75rem;
-		font-size: 0.9rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		color: var(--color-ink-2);
 		padding-bottom: 1.5rem;
 		border-bottom: 1.5px solid var(--color-ink);
@@ -56,15 +65,16 @@ const { title, updated } = Astro.props;
 	.legal__content {
 		margin-top: 2.5rem;
 		font-family: var(--font-serif);
-		font-size: 1.08rem;
-		line-height: 1.7;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
 	}
 
 	.legal__content :global(h2) {
-		margin-top: 2.75rem;
+		margin-top: 3rem;
 		margin-bottom: 0.5rem;
 		font-family: var(--font-sans);
-		font-size: 1.2rem;
+		font-size: 1.25rem;
+		line-height: 1.75rem;
 		font-weight: 700;
 		font-stretch: 85%;
 	}
@@ -84,7 +94,7 @@ const { title, updated } = Astro.props;
 	}
 
 	.legal__content :global(li + li) {
-		margin-top: 0.3rem;
+		margin-top: 0.25rem;
 	}
 
 	.legal__content :global(a) {
@@ -94,6 +104,6 @@ const { title, updated } = Astro.props;
 	}
 
 	.legal__content :global(strong) {
-		font-weight: 650;
+		font-weight: 600;
 	}
 </style>

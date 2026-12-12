@@ -57,14 +57,14 @@ const newTab = getDict(lang).nav.newTab;
 <style>
 	.story {
 		max-width: 38rem;
-		margin-top: 2.5rem;
+		margin-top: 2rem;
 		font-family: var(--font-serif);
-		font-size: clamp(1.12rem, 1.02rem + 0.35vw, 1.27rem);
-		line-height: 1.68;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
 	}
 
 	.story p + p {
-		margin-top: 1.2em;
+		margin-top: 1rem;
 	}
 
 	.story p:first-child::first-line {
@@ -79,37 +79,44 @@ const newTab = getDict(lang).nav.newTab;
 	}
 
 	.signature__name {
+		font-size: 1.25rem;
+		line-height: 1.75rem;
 		font-weight: 700;
 		font-stretch: 85%;
-		font-size: 1.3rem;
 	}
 
 	.signature__role {
-		margin-top: 0.15rem;
+		margin-top: 0.25rem;
 		color: var(--color-ink-2);
 	}
 
 	.proofs {
 		display: grid;
-		gap: 1.25rem 2rem;
-		margin-top: 1.75rem;
+		gap: 1.5rem 2rem;
+		margin-top: 2rem;
 	}
 
 	.proof dt {
 		font-weight: 700;
 		font-stretch: 88%;
-		font-size: 1rem;
 	}
 
 	.proof dd {
-		margin-top: 0.2rem;
-		font-size: 0.95rem;
+		margin-top: 0.25rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		color: var(--color-ink-2);
 	}
 
 	@media (min-width: 40rem) {
 		.proofs {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.story {
+			font-size: 1.25rem;
 		}
 	}
 </style>

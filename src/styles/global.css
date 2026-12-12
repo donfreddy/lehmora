@@ -1,7 +1,6 @@
 @import "tailwindcss";
 @import "@fontsource-variable/archivo/wdth.css";
 @import "@fontsource-variable/source-serif-4/opsz.css";
-@import "@fontsource-variable/source-serif-4/opsz-italic.css";
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 
@@ -9,6 +8,10 @@
  * Visual language: columnar ledger paper.
  * Pale green sheet, green rulings, green-black ink. Red is reserved for
  * money that is owed (accounting convention), never used as decoration.
+ *
+ * Type sizes follow the Tailwind scale (12, 14, 16, 18, 20, 24, 30, 36, 48,
+ * 60, 72px) with their paired line heights. Spacing follows
+ * 2, 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96px.
  */
 @theme {
   --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
@@ -29,6 +32,19 @@
   --margin-col: 13rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --max: 76rem;
+  --header-h: 4rem;
+
+  /* Motion: one curve everywhere. */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-color: 300ms;
+  --t-move: 500ms;
+  --t-reveal: 700ms;
+
+  /* Stacking scale. */
+  --z-menu: 40;
+  --z-header: 50;
+  --z-skip: 100;
+
   color-scheme: light;
 }
 
@@ -48,11 +64,29 @@ body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.5rem;
   font-variant-numeric: lining-nums tabular-nums;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  font-synthesis-style: none;
+}
+
+em {
+  font-style: normal;
+  font-weight: 600;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
 }
 
 ::selection {
@@ -72,7 +106,7 @@ a {
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.82em;
+  font-size: 0.875em;
   letter-spacing: -0.01em;
 }
 
@@ -99,8 +133,8 @@ code {
   position: absolute;
   left: 1rem;
   top: -4rem;
-  z-index: 100;
-  padding: 0.6rem 1rem;
+  z-index: var(--z-skip);
+  padding: 0.75rem 1rem;
   background: var(--color-ink);
   color: var(--color-paper);
   font-weight: 600;
@@ -110,22 +144,29 @@ code {
   top: 1rem;
 }
 
-/* Buttons are inked stamps: square, flat, bordered. */
+/* Buttons are inked stamps: square, flat, bordered. 44px tall for touch. */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 2.875rem;
-  padding: 0.65rem 1.25rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.5rem;
   border: 1.5px solid var(--color-ink);
+  font-size: 1rem;
+  line-height: 1.5rem;
   font-weight: 600;
   font-stretch: 92%;
-  font-size: 0.975rem;
   text-decoration: none;
   transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
+    background-color var(--t-color) var(--ease),
+    border-color var(--t-color) var(--ease),
+    color var(--t-color) var(--ease),
+    transform var(--t-color) var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
 }
 
 .btn--solid {
@@ -148,9 +189,61 @@ code {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
   text-decoration-color: var(--color-rule-strong);
-  transition: text-decoration-color 0.15s ease;
+  transition: text-decoration-color var(--t-color) var(--ease);
 }
 
 .link:hover {
   text-decoration-color: currentColor;
+}
+
+/* Text link with an arrow that slides on hover: the tertiary action. */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  font-stretch: 92%;
+  text-decoration: none;
+}
+
+.arrow-link span[aria-hidden] {
+  transition: transform var(--t-move) var(--ease);
+}
+
+.arrow-link:hover span[aria-hidden] {
+  transform: translateX(0.25rem);
+}
+
+.arrow-link:active {
+  transform: translateY(1px);
+}
+
+/* Scroll reveal: hidden only while JS runs (html.js), so content never
+   depends on the script. Rises 24px and fades in, once. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity var(--t-reveal) var(--ease),
+    transform var(--t-reveal) var(--ease);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    transform: none;
+  }
+}
+
+@media print {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

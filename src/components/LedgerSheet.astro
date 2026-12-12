@@ -94,11 +94,12 @@ const totalsStart = contributors + 1;
 	.sheet {
 		background: var(--color-sheet);
 		border: 1px solid var(--color-rule-strong);
-		font-size: 0.92rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 	}
 
 	.sheet__head {
-		padding: 0.9rem 1rem 0.85rem;
+		padding: 1rem;
 		background: var(--color-ink);
 		color: var(--color-paper);
 	}
@@ -107,10 +108,11 @@ const totalsStart = contributors + 1;
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: space-between;
-		gap: 0.1rem 1rem;
+		gap: 0.125rem 1rem;
+		font-size: 1rem;
+		line-height: 1.5rem;
 		font-weight: 700;
 		font-stretch: 85%;
-		font-size: 1.02rem;
 	}
 
 	.sheet__round {
@@ -121,15 +123,16 @@ const totalsStart = contributors + 1;
 	.sheet__meta {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.15rem 1.1rem;
-		margin-top: 0.35rem;
-		font-size: 0.82rem;
+		gap: 0.125rem 1rem;
+		margin-top: 0.25rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
 		color: color-mix(in srgb, var(--color-paper) 72%, transparent);
 	}
 
 	.sheet__meta div {
 		display: flex;
-		gap: 0.35rem;
+		gap: 0.25rem;
 	}
 
 	.sheet__meta dd {
@@ -143,15 +146,16 @@ const totalsStart = contributors + 1;
 
 	.sheet__table th,
 	.sheet__table td {
-		padding: 0.42rem 1rem;
+		padding: 0.5rem 1rem;
 		border-bottom: 1px solid var(--color-rule);
 		text-align: left;
 		font-weight: 400;
 	}
 
 	.sheet__table thead th {
-		padding-block: 0.55rem 0.45rem;
-		font-size: 0.78rem;
+		padding-block: 0.5rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
 		font-weight: 600;
 		color: var(--color-ink-2);
 		border-bottom: 1px solid var(--color-rule-strong);
@@ -177,7 +181,7 @@ const totalsStart = contributors + 1;
 	}
 
 	.sheet__totals {
-		padding: 0.4rem 0 0.2rem;
+		padding: 0.5rem 0 0.25rem;
 	}
 
 	.sheet__totals > div {
@@ -185,30 +189,32 @@ const totalsStart = contributors + 1;
 		justify-content: space-between;
 		align-items: baseline;
 		gap: 1rem;
-		padding: 0.38rem 1rem;
+		padding: 0.25rem 1rem;
 	}
 
 	.sheet__subtotal dd {
 		border-top: 1px solid var(--color-ink);
-		padding-top: 0.2rem;
+		padding-top: 0.25rem;
 	}
 
 	.sheet__note {
 		display: block;
-		font-size: 0.8rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
 	}
 
 	.sheet__held {
-		margin-top: 0.4rem;
+		margin-top: 0.5rem;
+		font-size: 1rem;
+		line-height: 1.5rem;
 		font-weight: 700;
-		font-size: 1.02rem;
 	}
 
 	/* Accounting convention: a double underline closes a final total. */
 	.sheet__zero {
 		position: relative;
 		display: inline-block;
-		padding-bottom: 0.3rem;
+		padding-bottom: 0.25rem;
 	}
 
 	.sheet__zero::after {
@@ -224,18 +230,19 @@ const totalsStart = contributors + 1;
 	}
 
 	.sheet__settlement {
-		margin: 0.6rem 1rem 0;
-		padding: 0.6rem 0 0.9rem;
+		margin: 0.5rem 1rem 0;
+		padding: 0.5rem 0 1rem;
 		border-top: 1px dashed var(--color-rule-strong);
-		font-size: 0.8rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
 		color: var(--color-ink-2);
 	}
 
 	.sheet-caption {
 		margin-top: 0.75rem;
 		font-family: var(--font-serif);
-		font-style: italic;
-		font-size: 0.92rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		color: var(--color-ink-2);
 	}
 
@@ -245,7 +252,7 @@ const totalsStart = contributors + 1;
 		tr.ink > *,
 		div.ink,
 		p.ink {
-			animation: write 0.5s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+			animation: write var(--t-move) var(--ease) both;
 			animation-delay: calc(500ms + var(--i) * 140ms);
 		}
 
@@ -258,7 +265,7 @@ const totalsStart = contributors + 1;
 		}
 
 		.sheet__zero::after {
-			animation: rule 0.45s ease-out both;
+			animation: rule var(--t-move) var(--ease) both;
 			animation-delay: calc(500ms + 12.5 * 140ms + 300ms);
 		}
 	}

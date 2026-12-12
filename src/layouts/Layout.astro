@@ -11,6 +11,8 @@ interface Props {
 	ogLocale?: string;
 	/** Alternate-language URLs of this same page, for hreflang. */
 	alternates?: Partial<Record<Lang, string>>;
+	/** Keep the page out of search results (404). Drops canonical and og:url. */
+	noindex?: boolean;
 }
 
 const {
@@ -21,6 +23,7 @@ const {
 	ogImageAlt = "Lehmora Labs",
 	ogLocale = "fr_FR",
 	alternates = {},
+	noindex = false,
 } = Astro.props;
 
 const ogLocales: Record<Lang, string> = { fr: "fr_FR", en: "en_US" };
@@ -38,6 +41,8 @@ const ogImageUrl = new URL(ogImage, site).href;
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<!-- Before first paint: lets CSS hide reveal targets only when JS is running. -->
+		<script is:inline>document.documentElement.classList.add("js");</script>
 		<meta name="theme-color" content="#eef2ea" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
@@ -46,7 +51,7 @@ const ogImageUrl = new URL(ogImage, site).href;
 
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<link rel="canonical" href={canonical} />
+		{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
 		{
 			Object.entries(alternates).map(([code, path]) => (
 				<link rel="alternate" hreflang={code} href={new URL(path, site).href} />
@@ -58,7 +63,7 @@ const ogImageUrl = new URL(ogImage, site).href;
 		<meta property="og:site_name" content="Lehmora Labs" />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:url" content={canonical} />
+		{!noindex && <meta property="og:url" content={canonical} />}
 		<meta property="og:image" content={ogImageUrl} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
@@ -73,5 +78,27 @@ const ogImageUrl = new URL(ogImage, site).href;
 	</head>
 	<body>
 		<slot />
+		<!-- Inline, not bundled: html.js is already set, so this must never fail to load. -->
+		<script is:inline>
+			// Reveal each [data-reveal] block once, as it enters the viewport.
+			{
+			const targets = document.querySelectorAll("[data-reveal]");
+			if ("IntersectionObserver" in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (!entry.isIntersecting) continue;
+							entry.target.classList.add("is-in");
+							observer.unobserve(entry.target);
+						}
+					},
+					{ rootMargin: "0px 0px -10% 0px" },
+				);
+				targets.forEach((target) => observer.observe(target));
+			} else {
+				targets.forEach((target) => target.classList.add("is-in"));
+			}
+			}
+		</script>
 	</body>
 </html>
