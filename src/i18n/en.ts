@@ -31,7 +31,7 @@ export const en: Dict = {
   },
   hero: {
     title: "We keep the books for tontines and schools. Never their money.",
-    lead: "Lehmora Labs is a software engineering studio based in Douala, Cameroon. For tontines and schools, our products record who owes what and who confirmed each payment. The money itself never passes through us.",
+    lead: "Lehmora Labs is a software engineering studio based in Douala, Cameroon. For tontines (njangis, as English-speaking Cameroon calls them) and schools, our products record who owes what and who confirmed each payment. The money itself never passes through us.",
     ctaPrimary: "Discover Tallyno",
     ctaSecondary: "Write to the studio",
     facts: [
@@ -175,7 +175,7 @@ export const en: Dict = {
     title: "Tallyno first.",
     intro: "Tallyno carries the studio's thesis: the tontine, without anyone handing us their money.",
     flagship: {
-      tagline: "Tontines and group expenses.",
+      tagline: "Njangis (tontines) and group expenses.",
       points: [
         "Rounds, contributions and debts tracked group by group.",
         "Each payment declared by the payer, confirmed by the beneficiary or the treasurer.",
