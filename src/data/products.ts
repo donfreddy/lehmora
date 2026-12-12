@@ -22,7 +22,7 @@ export const products: Product[] = [
     slug: "famsub",
     name: "Famsub",
     url: "https://famsub.com",
-    status: "staging",
+    status: "production",
     holdsFunds: true,
     listed: true,
     stack: ["NestJS", "TypeORM", "Nuxt", "Flutter"],
