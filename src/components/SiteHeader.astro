@@ -27,7 +27,7 @@ const current = (href: string) => (Astro.url.pathname === href ? "page" : undefi
 <header class="header">
 	<div class="frame header__bar">
 		<a href={home} class="header__brand" aria-label={t.home}>
-			<Logo size={22} />
+			<Logo size={20} />
 			<span>Lehmora Labs</span>
 		</a>
 
@@ -43,34 +43,71 @@ const current = (href: string) => (Astro.url.pathname === href ? "page" : undefi
 			</a>
 			<a class="header__contact" href="mailto:contact@lehmora.com">{t.contact}</a>
 
-			<details class="menu">
-				<summary>{t.menu}</summary>
-				<div class="menu__panel">
-					<ul>
-						{links.map((link) => <li><a href={link.href} aria-current={current(link.href)}>{link.label}</a></li>)}
-						<li class="menu__lang">
-							<a href={switchHref} hreflang={t.switchLang} lang={t.switchLang}>{t.switchLabel}</a>
-						</li>
-					</ul>
-					<a class="btn btn--solid menu__cta" href="mailto:contact@lehmora.com">{t.contact}</a>
-				</div>
-			</details>
+			<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
+				<span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+				{t.menu}
+			</button>
 		</div>
 	</div>
 </header>
 
+<!-- Outside <header>: its backdrop-filter would otherwise trap this fixed panel inside the bar. -->
+<div id="menu-panel" class="menu-panel" data-open="false">
+	<nav aria-label={t.main}>
+		<ul>
+			{
+				links.map((link, index) => (
+					<li style={`--i: ${index}`}>
+						<a href={link.href} aria-current={current(link.href)}>{link.label}</a>
+					</li>
+				))
+			}
+			<li style={`--i: ${links.length}`} class="menu-panel__lang">
+				<a href={switchHref} hreflang={t.switchLang} lang={t.switchLang}>{t.switchLabel}</a>
+			</li>
+		</ul>
+	</nav>
+	<a class="btn btn--solid menu-panel__cta" href="mailto:contact@lehmora.com" style={`--i: ${links.length + 1}`}>{t.contact}</a>
+</div>
+
 <script>
-	// Close the mobile menu once a destination is picked.
-	document.querySelectorAll<HTMLAnchorElement>(".menu__panel a").forEach((link) => {
-		link.addEventListener("click", () => link.closest("details")?.removeAttribute("open"));
-	});
+	const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+	const panel = document.querySelector<HTMLElement>("#menu-panel");
+
+	if (toggle && panel) {
+		const setOpen = (open: boolean, restoreFocus = false) => {
+			toggle.setAttribute("aria-expanded", String(open));
+			panel.dataset.open = String(open);
+			// Lock page scroll behind the full-height panel, and take the covered page
+			// out of the tab order so focus cannot wander under the panel.
+			document.documentElement.style.overflow = open ? "hidden" : "";
+			document.querySelectorAll<HTMLElement>("main, body > footer, .skip-link").forEach((element) => {
+				element.inert = open;
+			});
+			if (!open && restoreFocus) toggle.focus();
+		};
+
+		toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+
+		// Close once a destination is picked.
+		panel.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setOpen(false)));
+
+		document.addEventListener("keydown", (event) => {
+			if (event.key === "Escape" && panel.dataset.open === "true") setOpen(false, true);
+		});
+
+		// The panel only exists below the desktop breakpoint.
+		window.matchMedia("(min-width: 64rem)").addEventListener("change", (event) => {
+			if (event.matches) setOpen(false);
+		});
+	}
 </script>
 
 <style>
 	.header {
 		position: sticky;
 		top: 0;
-		z-index: 50;
+		z-index: var(--z-header);
 		background: color-mix(in srgb, var(--color-paper) 92%, transparent);
 		backdrop-filter: blur(8px);
 		-webkit-backdrop-filter: blur(8px);
@@ -82,16 +119,17 @@ const current = (href: string) => (Astro.url.pathname === href ? "page" : undefi
 		align-items: center;
 		justify-content: space-between;
 		gap: 1.5rem;
-		height: 4rem;
+		height: var(--header-h);
 	}
 
 	.header__brand {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.6rem;
+		gap: 0.5rem;
+		font-size: 1rem;
+		line-height: 1.5rem;
 		font-weight: 700;
 		font-stretch: 88%;
-		font-size: 1.05rem;
 		letter-spacing: -0.01em;
 		text-decoration: none;
 		white-space: nowrap;
@@ -109,11 +147,12 @@ const current = (href: string) => (Astro.url.pathname === href ? "page" : undefi
 	.header__nav a,
 	.header__lang {
 		display: inline-block;
-		padding: 0.4rem 0.6rem;
-		font-size: 0.94rem;
+		padding: 0.5rem 0.75rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		color: var(--color-ink-2);
 		text-decoration: none;
-		transition: color 0.15s ease;
+		transition: color var(--t-color) var(--ease);
 	}
 
 	.header__nav a:hover,
@@ -135,83 +174,181 @@ const current = (href: string) => (Astro.url.pathname === href ? "page" : undefi
 		gap: 0.5rem;
 	}
 
-	.header__contact {
-		display: none;
-		padding: 0.45rem 0.9rem;
+	.header__contact,
+	.menu-toggle {
+		padding: 0.5rem 1rem;
 		border: 1.5px solid var(--color-ink);
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		font-weight: 600;
-		font-size: 0.92rem;
 		text-decoration: none;
 		transition:
-			background-color 0.15s ease,
-			color 0.15s ease;
+			background-color var(--t-color) var(--ease),
+			color var(--t-color) var(--ease),
+			transform var(--t-color) var(--ease);
 	}
 
-	.header__contact:hover {
-		background: var(--color-ink);
-		color: var(--color-paper);
-	}
-
-	.menu {
-		position: relative;
-	}
-
-	.menu summary {
-		list-style: none;
-		cursor: pointer;
-		padding: 0.45rem 0.9rem;
-		border: 1.5px solid var(--color-ink);
-		font-weight: 600;
-		font-size: 0.92rem;
-	}
-
-	.menu summary::-webkit-details-marker {
+	.header__contact {
 		display: none;
 	}
 
-	.menu[open] summary {
+	.menu-toggle[aria-expanded="true"] {
 		background: var(--color-ink);
 		color: var(--color-paper);
 	}
 
-	.menu__panel {
-		position: absolute;
-		right: 0;
-		top: calc(100% + 0.6rem);
-		width: min(18rem, calc(100vw - 2rem));
-		padding: 0.5rem;
-		background: var(--color-paper);
-		border: 1.5px solid var(--color-ink);
-		box-shadow: 6px 6px 0 var(--color-sheet);
+	/* Hover only where there is a pointer: on touch, a tap would leave it stuck "on". */
+	@media (hover: hover) {
+		.header__contact:hover,
+		.menu-toggle:hover {
+			background: var(--color-ink);
+			color: var(--color-paper);
+		}
 	}
 
-	.menu__panel li a {
+	.header__contact:active,
+	.menu-toggle:active {
+		transform: translateY(1px);
+	}
+
+	.menu-toggle {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		background: none;
+		color: inherit;
+		font-family: inherit;
+		cursor: pointer;
+	}
+
+	/* Two bars that cross into an X. */
+	.menu-toggle__icon {
+		position: relative;
+		width: 0.875rem;
+		height: 0.5rem;
+	}
+
+	.menu-toggle__icon span {
+		position: absolute;
+		left: 0;
+		width: 100%;
+		height: 1.5px;
+		background: currentColor;
+		transition: transform var(--t-move) var(--ease);
+	}
+
+	.menu-toggle__icon span:first-child {
+		top: 0;
+	}
+
+	.menu-toggle__icon span:last-child {
+		bottom: 0;
+	}
+
+	.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:first-child {
+		transform: translateY(calc(0.25rem - 0.75px)) rotate(45deg);
+	}
+
+	.menu-toggle[aria-expanded="true"] .menu-toggle__icon span:last-child {
+		transform: translateY(calc(-0.25rem + 0.75px)) rotate(-45deg);
+	}
+
+	/* Full-height panel under the bar. Hidden with visibility, so closed links leave the tab order. */
+	.menu-panel {
+		position: fixed;
+		inset: var(--header-h) 0 0 0;
+		z-index: var(--z-menu);
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 2rem;
+		padding: 1.5rem var(--gutter) 2.5rem;
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		background: var(--color-paper);
+		visibility: hidden;
+		opacity: 0;
+		transition:
+			opacity var(--t-color) var(--ease),
+			visibility 0s linear var(--t-color);
+	}
+
+	.menu-panel[data-open="true"] {
+		visibility: visible;
+		opacity: 1;
+		transition: opacity var(--t-color) var(--ease);
+	}
+
+	.menu-panel li a {
 		display: block;
-		padding: 0.7rem 0.75rem;
+		padding: 0.75rem 0;
 		border-bottom: 1px solid var(--color-rule);
-		font-size: 1rem;
+		font-size: 1.5rem;
+		line-height: 2rem;
+		font-weight: 700;
+		font-stretch: 80%;
 		text-decoration: none;
 	}
 
-	.menu__cta {
-		width: 100%;
-		margin-top: 0.75rem;
+	.menu-panel li a[aria-current="page"] {
+		color: var(--color-green);
 	}
 
-	/* Narrow phones: the language link moves into the menu so the bar never overflows. */
-	.menu__lang {
-		display: none;
+	.menu-panel__lang a {
+		font-size: 1rem;
+		line-height: 1.5rem;
+		font-weight: 600;
+		color: var(--color-ink-2);
+	}
+
+	/* Links arrive one after another, in reading order, 50ms apart: the last one starts by 350ms. */
+	.menu-panel li,
+	.menu-panel__cta {
+		opacity: 0;
+		transform: translateY(0.75rem);
+		transition:
+			opacity var(--t-color) var(--ease),
+			transform var(--t-move) var(--ease);
+	}
+
+	.menu-panel[data-open="true"] li,
+	.menu-panel[data-open="true"] .menu-panel__cta {
+		opacity: 1;
+		transform: none;
+		transition-delay: calc(var(--i) * 50ms);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.menu-panel li,
+		.menu-panel__cta {
+			transform: none;
+		}
+
+		.menu-toggle__icon span {
+			transition: none;
+		}
 	}
 
 	@media (max-width: 24rem) {
 		.header__lang {
 			display: none;
 		}
+	}
 
-		.menu__lang {
-			display: list-item;
-			list-style: none;
+	@media (min-width: 24.0625rem) {
+		.menu-panel__lang {
+			display: none;
 		}
+	}
+
+	/* Without JS the toggle cannot open anything: show the contact link instead;
+	   sections stay reachable by scrolling and from the footer. */
+	:global(html:not(.js)) .menu-toggle {
+		display: none;
+	}
+
+	:global(html:not(.js)) .header__contact {
+		display: inline-block;
 	}
 
 	@media (min-width: 64rem) {
@@ -223,7 +360,8 @@ const current = (href: string) => (Astro.url.pathname === href ? "page" : undefi
 			display: inline-block;
 		}
 
-		.menu {
+		.menu-toggle,
+		.menu-panel {
 			display: none;
 		}
 	}
