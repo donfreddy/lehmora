@@ -13,7 +13,7 @@ export const fr = {
     custody: "Principe",
     engine: "Le moteur",
     products: "Produits",
-    status: "État",
+    status: "Avancement",
     journal: "Journal",
     journalHref: "/engineering/",
     contact: "Nous écrire",
@@ -29,9 +29,15 @@ export const fr = {
   },
   hero: {
     title: "Tenir les comptes des tontines et des écoles, sans jamais tenir leur argent.",
-    lead: "Lehmora Labs est un studio d'ingénierie logicielle basé à Douala. Pour les tontines et les écoles, nos produits enregistrent qui doit quoi, depuis quand, et qui a confirmé le règlement. L'argent, lui, va du payeur au bénéficiaire sans transiter par nous.",
+    lead: "Lehmora Labs est un studio d'ingénierie logicielle basé à Douala. Pour les tontines et les écoles, nos produits enregistrent qui doit quoi et qui a confirmé chaque paiement. L'argent, lui, ne transite jamais par nous.",
     ctaPrimary: "Découvrir Tallyno",
     ctaSecondary: "Écrire au studio",
+    facts: [
+      { value: "0 XAF", label: "de fonds détenus par Tallyno" },
+      { value: "{production}", label: "produits en production" },
+      { value: "17", label: "règles documentées dans le moteur" },
+      { value: "9", label: "décisions d'architecture écrites" },
+    ],
     ledger: {
       label: "Exemple de tour de tontine",
       cycle: "Cycle {cycle}",
@@ -58,16 +64,15 @@ export const fr = {
     label: "Origine",
     title: "Douala. Une tontine de cinq ans. Deux heures de dispute pour une cotisation.",
     paragraphs: [
-      "Lors d'une tontine à Douala, un doute sur une cotisation a suffi à créer près de deux heures de tension. Le groupe existait pourtant depuis cinq ans. Tout le monde voulait mieux suivre l'argent, mais personne ne voulait le confier à une nouvelle application.",
-      "On pense souvent qu'il faut garder l'argent pour pouvoir le gérer correctement. Pour Tallyno, j'ai choisi l'autre direction : le moteur ne touche pas à l'argent. Il enregistre les engagements, suit les cotisations et les remboursements, et garde une trace vérifiable de ce qui s'est passé.",
-      "C'est devenu la règle de Lehmora Labs : digitaliser les usages financiers du quotidien sans devenir l'intermédiaire qui détient l'argent. La confiance peut venir d'un système qui rend les règles et les mouvements vérifiables.",
+      "À Douala, une tontine de cinq ans a perdu près de deux heures sur une seule cotisation. Tout le monde voulait mieux suivre l'argent ; personne ne voulait le confier à une nouvelle application.",
+      "Pour Tallyno, j'ai donc pris l'autre direction : le moteur ne touche pas à l'argent. Il enregistre les engagements et garde une trace vérifiable de chaque paiement. C'est devenu la règle du studio.",
     ],
     name: "Freddy Tamwo",
-    role: "Fondateur et architecte système. Plus de six ans d'ingénierie full-stack.",
+    role: "Fondateur et architecte système. Plus de six ans d'ingénierie full stack.",
     proofs: [
       {
         label: "Meragix",
-        text: "4 packages open-source, plus de 500 téléchargements.",
+        text: "4 packages open source, plus de 500 téléchargements.",
         href: "https://github.com/meragix",
       },
       {
@@ -77,7 +82,7 @@ export const fr = {
       },
       {
         label: "nui_flutter",
-        text: "Le design system Flutter commun aux applications mobiles du studio.",
+        text: "Le design system Flutter commun aux applications du studio.",
       },
       {
         label: "Stack",
@@ -92,19 +97,19 @@ export const fr = {
   custody: {
     label: "Principe",
     title: "Pourquoi nous ne gardons pas l'argent.",
-    lead: "À Douala, l'objection n'était pas la technologie : personne ne voulait confier l'argent du groupe à une application. Tallyno part de là, et Payskool applique le même principe aux écoles. Le membre paie le bénéficiaire par Mobile Money ; la famille paie l'école sur son propre compte marchand. Nous tenons le registre : qui doit quoi, depuis quand, et qui a confirmé le règlement.",
+    lead: "Personne ne voulait confier l'argent du groupe à une application. Alors nous ne le gardons pas : le membre paie le bénéficiaire par Mobile Money, la famille paie l'école sur son compte marchand. Nous tenons le registre.",
     reasons: [
       {
         title: "Aucune confiance à demander",
-        text: "Pour utiliser Tallyno ou Payskool, un membre ou une famille n'a pas à nous remettre son argent. Il suffit de faire confiance au registre, qu'il peut vérifier.",
+        text: "Avec Tallyno et Payskool, personne n'a à nous remettre son argent. Le registre, lui, se vérifie.",
       },
       {
         title: "Aucun fonds bloqué chez nous",
-        text: "Avec Tallyno et Payskool, l'argent ne transite pas par nos comptes. Si le studio s'arrêtait, aucun groupe ni aucune école n'aurait de fonds à récupérer auprès de nous.",
+        text: "Si le studio s'arrêtait, aucun groupe ni aucune école n'aurait d'argent à récupérer chez nous.",
       },
       {
         title: "Une structure légère",
-        text: "Pour ces deux produits, pas de trésorerie client à réconcilier ni de fonds en transit à surveiller. Leur coût reste celui d'un logiciel.",
+        text: "Pour ces deux produits, pas de trésorerie client à réconcilier : le coût reste celui d'un logiciel.",
       },
     ],
     escrow: {
@@ -126,101 +131,92 @@ export const fr = {
       registryNote: "qui doit quoi, depuis quand, qui a confirmé",
       held: "Fonds détenus : aucun",
     },
-    famsub: "Famsub est l'exception, et c'est un choix : pour le partage d'abonnements, l'abonné doit être protégé si le service n'est pas livré. Famsub retient donc la somme 30 jours avant de la reverser au propriétaire, avec un remboursement possible dans les 7 jours suivant l'adhésion. Le construire correctement a demandé une file de règlement, un grand livre à double entrée et une logique de remboursement : c'est précisément le coût que les autres produits évitent.",
+    famsub: "Famsub est l'exception, et c'est un choix : pour protéger l'abonné, il retient le paiement 30 jours, remboursable sous 7 jours. Cela a demandé une file de règlement, un grand livre en partie double et une logique de remboursement : exactement le coût que les autres produits évitent.",
   },
   rules: {
     label: "Le moteur",
     title: "Les règles que Tallyno ne négocie pas.",
-    intro: "Chaque règle répond à une dispute que tout membre de tontine reconnaîtra. Elle est appliquée par le code, pas par la mémoire du trésorier.",
+    intro: "Chaque règle répond à une dispute que tout membre de tontine reconnaîtra. Le code l'applique, pas la mémoire du trésorier.",
     colDispute: "La dispute",
     colRule: "La règle",
     items: [
       {
         dispute: "On recommence le cycle, et il passe encore avant nous alors qu'il nous doit de l'argent ?",
-        rule: "Au renouvellement du cycle et à chaque réorganisation des tours, un membre endetté ne peut jamais être placé avant un membre à jour.",
+        rule: "Un membre endetté ne passe jamais avant un membre à jour, au renouvellement comme à chaque réorganisation des tours.",
         code: "assertDebtorsLast()",
       },
       {
         dispute: "Ma dette a disparu quand on a recommencé le cycle.",
-        rule: "Une dette n'est jamais supprimée. Elle suit son débiteur d'un cycle à l'autre jusqu'à ce qu'elle soit réglée ou soldée par décision du groupe.",
+        rule: "Une dette n'est jamais effacée. Elle suit son débiteur jusqu'au règlement, ou jusqu'à une décision du groupe.",
         code: "carriedToGroupId",
       },
       {
         dispute: "Elle a déjà touché le pot, pourquoi elle repasse ?",
-        rule: "Un membre ne reçoit le pot qu'une seule fois par cycle. C'est une contrainte d'unicité en base de données, pas une vérification à la main.",
+        rule: "Un seul pot par membre et par cycle, garanti par une contrainte en base de données.",
         code: "UNIQUE(tontineGroupId, beneficiaryId)",
       },
       {
-        dispute: "La pénalité a été comptée deux fois.",
-        rule: "Les pénalités de retard, une option à venir, sont recalculées de zéro chaque nuit, jamais incrémentées. Un traitement interrompu puis relancé ne double rien.",
-        code: "penaltyAmount",
-      },
-      {
         dispute: "Quelqu'un a modifié l'ancien cycle.",
-        rule: "Un cycle terminé est immuable. Le renouveler crée un nouveau cycle, l'ancien reste exactement tel qu'il a été clos.",
+        rule: "Un cycle clos est figé. Le renouveler en crée un nouveau.",
         code: "status = COMPLETED",
       },
       {
-        dispute: "Il manque quelques francs quelque part.",
-        rule: "Le pot vaut toujours cotisation × nombre de contributeurs, en entiers. Il n'existe aucune fraction de franc CFA dans le système.",
-        code: "cycleAmount * contributorCount",
-      },
-      {
         dispute: "L'appli a planté au milieu du versement.",
-        rule: "Chaque changement d'état s'écrit en une seule transaction : le tour, la dépense et l'événement sont enregistrés ensemble, ou pas du tout.",
+        rule: "Le tour, la dépense et l'événement s'enregistrent ensemble, ou pas du tout.",
         code: "prisma.transaction()",
       },
     ],
-    source: "Extrait des 17 invariants documentés du module tontine de Tallyno.",
+    source: "5 des 17 invariants documentés du module tontine de Tallyno.",
   },
   products: {
     label: "Produits",
     title: "Tallyno d'abord.",
-    intro: "Tallyno porte la thèse du studio : la tontine, sans que personne ne nous confie son argent. C'est là que se concentre l'effort.",
+    intro: "Tallyno porte la thèse du studio : la tontine, sans que personne ne nous confie son argent.",
     flagship: {
       tagline: "Tontines et dépenses de groupe.",
       points: [
         "Tours, cotisations et dettes suivis groupe par groupe.",
-        "Chaque paiement déclaré par le payeur, puis confirmé par le bénéficiaire ou le trésorier du groupe.",
-        "Les règles du groupe appliquées par le code, de l'ordre des tours au report des dettes.",
+        "Chaque paiement déclaré par le payeur, confirmé par le bénéficiaire ou le trésorier.",
+        "Les règles du groupe appliquées par le code.",
       ],
+      cta: "Voir Tallyno",
       screens: {
         round: {
           caption: "Le tour en cours : qui a payé, qui doit encore.",
           alt: "Écran de Tallyno montrant le tour de tontine en cours : 25 000 FCFA reçus sur 125 000, un paiement à confirmer.",
         },
         debts: {
-          caption: "Les retards du groupe : qui doit quoi, depuis quand.",
+          caption: "Les retards : qui doit quoi, depuis quand.",
           alt: "Écran de Tallyno montrant les membres du groupe et un paiement en retard depuis 25 jours.",
         },
       },
       screensLabel: "Captures d'écran de Tallyno, défilables horizontalement",
     },
     othersTitle: "Les autres produits du studio",
-    shared: "Ce qu'ils partagent avec Tallyno : le design system Flutter nui_flutter, un socle backend NestJS et, une fois provisionnée, une infrastructure commune.",
+    shared: "Leur socle commun : le design system Flutter nui_flutter, un backend NestJS et, une fois provisionnée, une infrastructure partagée.",
     sharedLink: "Le détail est dans le journal d'ingénierie.",
     cols: {
       product: "Produit",
       purpose: "Ce qu'il fait",
       funds: "Détient l'argent ?",
-      status: "État",
+      status: "Statut",
     },
     items: {
       famsub: {
-        purpose: "Partage d'abonnements numériques entre particuliers, paiement en séquestre.",
-        funds: "Oui. Retenus 30 jours avant reversement, remboursables dans les 7 jours suivant l'adhésion.",
+        purpose: "Partage d'abonnements numériques entre particuliers.",
+        funds: "Oui. 30 jours en séquestre, remboursable sous 7 jours.",
       },
       tallyno: {
         purpose: "Tontines et dépenses de groupe.",
-        funds: "Non. Les membres se paient entre eux par Mobile Money.",
+        funds: "Non. Les membres se paient par Mobile Money.",
       },
       payskool: {
         purpose: "Recouvrement des frais de scolarité, pour les écoles.",
-        funds: "Non. Les familles paient directement sur le compte marchand de l'école.",
+        funds: "Non. Les familles paient l'école directement.",
       },
       marge: {
-        purpose: "Connaître sa marge réelle avant chaque achat. Finance personnelle, hors du cadre communautaire.",
-        funds: "Aucun flux. Tout reste sur le téléphone, sans synchronisation bancaire.",
+        purpose: "Connaître sa marge réelle avant chaque achat.",
+        funds: "Aucun flux. Tout reste sur le téléphone.",
       },
     },
     statusLabels: {
@@ -230,7 +226,7 @@ export const fr = {
     },
   },
   status: {
-    label: "État",
+    label: "Avancement",
     title: "Où nous en sommes.",
     updated: "Mis à jour en décembre 2026",
     lead: "Tallyno et Famsub sont en production : Tallyno sur Google Play, Famsub sur famsub.com. Payskool est en développement.",
@@ -252,27 +248,27 @@ export const fr = {
     ogImage: "/og-engineering-fr.png",
     ogImageAlt: "Lehmora Labs, journal d'ingénierie : trois backends, deux serveurs, neuf décisions d'architecture écrites.",
     heading: "Journal d'ingénierie",
-    intro: "Les décisions techniques du studio, écrites avec leur raison et leur coût. Pour les développeurs qui veulent savoir comment c'est construit.",
+    intro: "Les décisions techniques du studio, chacune avec sa raison et son coût. Pour les développeurs qui veulent savoir comment c'est construit.",
     back: "Retour à l'accueil",
     entry: {
       date: "Novembre 2026",
       datetime: "2026-11",
       title: "Trois backends, deux serveurs, neuf décisions.",
       paragraphs: [
-        "Famsub, Tallyno puis Payskool ont chacun un backend NestJS avec PostgreSQL et Redis. Plutôt que de laisser chaque produit se déployer à sa manière, un dépôt unique, lehmora-infra, décrit l'ensemble : stacks Docker Compose, scripts, sauvegardes, supervision. Il est conçu pour qu'un serveur perdu se reconstruise depuis une Ubuntu vierge, avec ce dépôt et les sauvegardes hors site.",
-        "La production et le staging sont prévus sur deux serveurs distincts, qui ne partageront ni réseau, ni base, ni secret. Une migration ratée ou un conteneur qui consomme toute la mémoire en staging ne pourra pas faire tomber la production.",
+        "Famsub, Tallyno et Payskool ont chacun un backend NestJS avec PostgreSQL et Redis. Plutôt que trois déploiements faits à la main, un dépôt unique, lehmora-infra, décrit l'ensemble : stacks Docker Compose, scripts, sauvegardes, supervision. Objectif : reconstruire un serveur perdu depuis une Ubuntu vierge, avec ce dépôt et les sauvegardes hors site.",
+        "Production et staging sont prévus sur deux serveurs distincts, sans réseau, base ni secret partagés. Une migration ratée en staging ne pourra pas faire tomber la production.",
       ],
       tradeoffTitle: "Le compromis",
-      tradeoff: "Pas de multi-région, pas de haute disponibilité. Pour trois petits backends, un serveur reconstructible et bien sauvegardé coûte moins cher et se comprend mieux qu'un cluster.",
+      tradeoff: "Ni plusieurs régions, ni haute disponibilité. Pour trois petits backends, un serveur reconstructible et bien sauvegardé coûte moins cher et se comprend mieux qu'un cluster.",
       stateTitle: "État réel",
-      state: "Stacks, scripts et décisions sont versionnés. Les deux serveurs ne sont pas encore provisionnés : rien de tout cela ne sert encore de trafic réel.",
+      state: "Stacks, scripts et décisions sont versionnés, mais les deux serveurs ne sont pas encore provisionnés. Famsub et Tallyno tournent toujours sur leur hébergement actuel ; la bascule viendra ensuite.",
       adrTitle: "Les décisions",
       adrs: [
         { id: "D-01", text: "Deux serveurs séparés par environnement, pas par type de service." },
         { id: "D-02", text: "Un moteur PostgreSQL par serveur, une base et un rôle par application." },
         { id: "D-03", text: "Ni Portainer ni webhooks : git pull et docker compose via SSH." },
         { id: "D-04", text: "Aucun maillage réseau entre production et staging." },
-        { id: "D-05", text: "Mail auto-hébergé, sur la production uniquement." },
+        { id: "D-05", text: "Mail hébergé sur nos propres serveurs, en production uniquement." },
         { id: "D-06", text: "Destination des sauvegardes non liée à un fournisseur." },
         { id: "D-07", text: "Un dump par base, restaurable application par application." },
         { id: "D-08", text: "Une seule instance de supervision pour les deux serveurs." },
@@ -298,6 +294,8 @@ export const fr = {
     },
   },
   footer: {
+    studio: "Studio",
+    journal: "Journal d'ingénierie",
     tagline: "Studio d'ingénierie logicielle, Douala. Nous tenons les comptes ; l'argent, seulement quand un séquestre l'exige.",
     legal: [
       { label: "Confidentialité", href: "/privacy/" },

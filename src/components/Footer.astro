@@ -20,6 +20,7 @@ const switchHref = Astro.props.switchHref ?? dict.nav.switchHref;
 		<div class="footer__brand">
 			<p class="footer__name"><Logo size={20} /> Lehmora Labs</p>
 			<p class="footer__tagline">{t.tagline}</p>
+			<a class="footer__mail" href="mailto:contact@lehmora.com">contact@lehmora.com</a>
 		</div>
 
 		<nav class="footer__cols" aria-label={dict.nav.footer}>
@@ -39,10 +40,9 @@ const switchHref = Astro.props.switchHref ?? dict.nav.switchHref;
 				</ul>
 			</div>
 			<div>
-				<p class="footer__heading">{dict.status.contactTitle}</p>
+				<p class="footer__heading">{t.studio}</p>
 				<ul>
-					<li><a href="mailto:contact@lehmora.com">contact@lehmora.com</a></li>
-					<li><a href={dict.nav.journalHref}>{dict.nav.journal}</a></li>
+					<li><a href={dict.nav.journalHref}>{t.journal}</a></li>
 					<li><a href="https://github.com/lehmora" target="_blank" rel="noreferrer">GitHub <span class="sr-only">{dict.nav.newTab}</span></a></li>
 					<li>
 						<a href={switchHref} hreflang={dict.nav.switchLang} lang={dict.nav.switchLang}>
@@ -73,7 +73,7 @@ const switchHref = Astro.props.switchHref ?? dict.nav.switchHref;
 		overflow-wrap: anywhere;
 		text-decoration: none;
 		color: color-mix(in srgb, var(--color-paper) 78%, transparent);
-		transition: color 0.15s ease;
+		transition: color var(--t-color) var(--ease);
 	}
 
 	.footer a:hover {
@@ -87,16 +87,17 @@ const switchHref = Astro.props.switchHref ?? dict.nav.switchHref;
 	.footer__grid {
 		display: grid;
 		gap: 2.5rem;
-		padding-block: 3.5rem 2.5rem;
+		padding-block: 4rem 2.5rem;
 	}
 
 	.footer__name {
 		display: inline-flex;
 		align-items: center;
-		gap: 0.55rem;
+		gap: 0.5rem;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
 		font-weight: 700;
 		font-stretch: 88%;
-		font-size: 1.1rem;
 	}
 
 	.footer__tagline {
@@ -104,6 +105,16 @@ const switchHref = Astro.props.switchHref ?? dict.nav.switchHref;
 		margin-top: 0.75rem;
 		font-family: var(--font-serif);
 		color: color-mix(in srgb, var(--color-paper) 78%, transparent);
+	}
+
+	.footer a.footer__mail {
+		display: inline-block;
+		margin-top: 1rem;
+		color: var(--color-paper);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		text-decoration-color: color-mix(in srgb, var(--color-paper) 40%, transparent);
 	}
 
 	.footer__cols {
@@ -114,13 +125,14 @@ const switchHref = Astro.props.switchHref ?? dict.nav.switchHref;
 
 	.footer__heading {
 		margin-bottom: 0.75rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		font-weight: 600;
-		font-size: 0.88rem;
 		color: color-mix(in srgb, var(--color-paper) 60%, transparent);
 	}
 
 	.footer__cols li + li {
-		margin-top: 0.45rem;
+		margin-top: 0.5rem;
 	}
 
 	.footer__base {
@@ -129,16 +141,27 @@ const switchHref = Astro.props.switchHref ?? dict.nav.switchHref;
 		align-items: center;
 		justify-content: space-between;
 		gap: 0.75rem 1.5rem;
+		position: relative;
 		padding-block: 1.5rem 2rem;
-		border-top: 1px solid color-mix(in srgb, var(--color-paper) 16%, transparent);
-		font-size: 0.85rem;
+		font-size: 0.875rem;
+		line-height: 1.25rem;
 		color: color-mix(in srgb, var(--color-paper) 60%, transparent);
+	}
+
+	/* Drawn inside the gutters, so the rule lines up with the content above it. */
+	.footer__base::before {
+		content: "";
+		position: absolute;
+		top: 0;
+		left: var(--gutter);
+		right: var(--gutter);
+		border-top: 1px solid color-mix(in srgb, var(--color-paper) 16%, transparent);
 	}
 
 	.footer__base ul {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1.25rem;
+		gap: 1.5rem;
 	}
 
 	.footer__note {

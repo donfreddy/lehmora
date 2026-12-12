@@ -1,6 +1,7 @@
 ---
 import LedgerSheet from "./LedgerSheet.astro";
-import { getDict, type Lang } from "../i18n";
+import { products } from "../data/products";
+import { fill, getDict, type Lang } from "../i18n";
 
 interface Props {
 	lang: Lang;
@@ -8,6 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDict(lang).hero;
+const inProduction = products.filter((product) => product.status === "production").length;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -17,7 +19,7 @@ const t = getDict(lang).hero;
 			<p class="hero__lead">{t.lead}</p>
 			<div class="hero__actions">
 				<a class="btn btn--solid" href="#products">{t.ctaPrimary}</a>
-				<a class="btn btn--ghost" href="mailto:contact@lehmora.com">{t.ctaSecondary}</a>
+				<a class="arrow-link" href="mailto:contact@lehmora.com">{t.ctaSecondary} <span aria-hidden="true">→</span></a>
 			</div>
 		</div>
 
@@ -25,11 +27,25 @@ const t = getDict(lang).hero;
 			<LedgerSheet lang={lang} />
 		</div>
 	</div>
+
+	<!-- The studio's key figures, set like the totals line of a register. -->
+	<div class="frame">
+		<dl class="facts">
+			{
+				t.facts.map((fact) => (
+					<div class="fact">
+						<dt>{fact.label}</dt>
+						<dd>{fill(fact.value, { production: inProduction })}</dd>
+					</div>
+				))
+			}
+		</dl>
+	</div>
 </section>
 
 <style>
 	.hero {
-		padding-block: 3rem 4.5rem;
+		padding-block: 3rem 4rem;
 	}
 
 	.hero__grid {
@@ -38,16 +54,16 @@ const t = getDict(lang).hero;
 		align-items: start;
 	}
 
-	/* The headline is written on the register's rulings: one ruled line per line of text. */
+	/* The headline is written on the register's rulings: one ruled line per line of text.
+	   Line height stays a little above 1 so descenders sit on the ruling, not across it. */
 	.hero__title {
-		--lh: 1.08em;
+		--lh: 1.1em;
 		max-width: 15ch;
-		font-size: clamp(2.6rem, 1.2rem + 5.2vw, 5.4rem);
-		font-weight: 800;
+		font-size: 2.25rem;
+		font-weight: 700;
 		font-stretch: 70%;
 		line-height: var(--lh);
 		letter-spacing: -0.015em;
-		text-wrap: balance;
 		background-image: repeating-linear-gradient(
 			to bottom,
 			transparent 0,
@@ -55,23 +71,65 @@ const t = getDict(lang).hero;
 			var(--color-rule) calc(var(--lh) - 2px),
 			var(--color-rule) var(--lh)
 		);
-		padding-bottom: 0.08em;
+		padding-bottom: 0.125rem;
 	}
 
 	.hero__lead {
 		max-width: 36rem;
-		margin-top: 1.75rem;
+		margin-top: 1.5rem;
 		font-family: var(--font-serif);
-		font-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
-		line-height: 1.6;
+		font-size: 1.125rem;
+		line-height: 1.75rem;
 		color: var(--color-ink-2);
 	}
 
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 2.25rem;
+		align-items: center;
+		gap: 0.75rem 1.5rem;
+		margin-top: 2rem;
+	}
+
+	/* Figures read first, label underneath: a scan, not a sentence. */
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		margin-top: 4rem;
+		border-top: 1.5px solid var(--color-ink);
+	}
+
+	.fact {
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: flex-end;
+		gap: 0.25rem;
+		padding: 1rem 1rem 1rem 0;
+		border-bottom: 1px solid var(--color-rule);
+	}
+
+	.fact:nth-child(even) {
+		padding-left: 1rem;
+		border-left: 1px solid var(--color-rule);
+	}
+
+	.fact dd {
+		font-size: 1.875rem;
+		line-height: 2.25rem;
+		font-weight: 700;
+		font-stretch: 75%;
+		letter-spacing: -0.01em;
+	}
+
+	/* The zero is the thesis: it carries the accent. */
+	.fact:first-child dd {
+		color: var(--color-green);
+	}
+
+	.fact dt {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		color: var(--color-ink-2);
 	}
 
 	@media (max-width: 30rem) {
@@ -80,18 +138,51 @@ const t = getDict(lang).hero;
 		}
 	}
 
+	@media (min-width: 40rem) {
+		.hero__title {
+			font-size: 3rem;
+		}
+	}
+
 	@media (min-width: 64rem) {
 		.hero {
-			padding-block: 5.5rem 6.5rem;
+			padding-block: 5rem 4rem;
+		}
+
+		.hero__title {
+			font-size: 4.5rem;
+		}
+
+		.hero__lead {
+			font-size: 1.25rem;
 		}
 
 		.hero__grid {
 			grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-			gap: 4.5rem;
+			gap: 4rem;
 		}
 
 		.hero__sheet {
-			padding-top: 0.6rem;
+			padding-top: 0.5rem;
+		}
+
+		.facts {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			margin-top: 5rem;
+		}
+
+		.fact {
+			border-bottom: 0;
+		}
+
+		.fact + .fact {
+			padding-left: 1.5rem;
+			border-left: 1px solid var(--color-rule);
+		}
+
+		.fact dd {
+			font-size: 2.25rem;
+			line-height: 2.5rem;
 		}
 	}
 </style>
