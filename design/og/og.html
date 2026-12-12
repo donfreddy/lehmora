@@ -1,0 +1,153 @@
+<!doctype html>
+<!--
+  Open Graph images for lehmora.com, 1200 x 630.
+  Rendered to public/og-*.png by render.sh. Pick a variant with ?v=fr, en, engineering-fr or engineering-en.
+  Keep the wording in step with src/i18n (hero title, engineering entry title).
+-->
+<html>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: "Archivo";
+    src: url("../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-stretch: 62% 125%;
+  }
+  @font-face {
+    font-family: "Source Serif 4";
+    src: url("../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2") format("woff2");
+    font-weight: 200 900;
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+
+  body {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: #eef2ea;
+    color: #13261b;
+    font-family: "Archivo", sans-serif;
+  }
+
+  /* Margin column of the ledger, closed by its ruling. */
+  .margin {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 252px;
+    padding: 64px;
+    border-right: 1.5px solid #8fa886;
+  }
+
+  .brand svg { display: block; width: 40px; height: 40px; }
+
+  .brand p {
+    margin-top: 16px;
+    font-size: 21px;
+    font-weight: 700;
+    font-stretch: 100%;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .caption {
+    position: absolute;
+    left: 64px;
+    bottom: 64px;
+    font-family: "Source Serif 4", serif;
+    font-size: 19px;
+    color: #44594b;
+  }
+
+  /* The title is written on the rulings: one ruled line per line of text. */
+  h1 {
+    position: absolute;
+    left: 300px;
+    top: 57px;
+    width: 836px;
+    font-size: 76px;
+    line-height: 86px;
+    font-weight: 700;
+    font-stretch: 76%;
+    letter-spacing: -0.012em;
+    white-space: pre-line;
+    background-image: repeating-linear-gradient(to bottom, transparent 0 84px, #bacbb1 84px 86px);
+  }
+
+  .total {
+    position: absolute;
+    left: 300px;
+    top: 492px;
+    width: 836px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 23px;
+    background: #e2ebda;
+    border: 1px solid #8fa886;
+    font-size: 26px;
+    font-weight: 700;
+    font-stretch: 100%;
+  }
+
+  /* Accounting convention: a double rule closes a final total. */
+  .total strong {
+    padding-bottom: 4px;
+    border-bottom: 4.5px double currentColor;
+    line-height: 1;
+  }
+</style>
+
+<aside class="margin">
+  <div class="brand">
+    <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M36 0H62V38H100V64H73L36 27Z" />
+      <path d="M0 36V62H38V100H64V73L27 36Z" />
+    </svg>
+    <p>Lehmora Labs</p>
+  </div>
+  <p class="caption" id="caption"></p>
+</aside>
+<h1 id="title"></h1>
+<div class="total"><span id="label"></span><strong id="value"></strong></div>
+
+<script>
+  const variants = {
+    fr: {
+      lang: "fr",
+      title: "Tenir les comptes des tontines et des écoles, sans jamais tenir leur argent.",
+      label: "Fonds de la tontine détenus par Tallyno",
+      value: "0 XAF",
+      caption: "Douala",
+    },
+    en: {
+      lang: "en",
+      title: "We keep the books for tontines and schools.\nNever their money.",
+      label: "Tontine funds held by Tallyno",
+      value: "0 XAF",
+      caption: "Douala",
+    },
+    "engineering-fr": {
+      lang: "fr",
+      title: "Trois backends, deux serveurs, neuf décisions.",
+      label: "Décisions d’architecture écrites",
+      value: "9",
+      caption: "Journal d’ingénierie",
+    },
+    "engineering-en": {
+      lang: "en",
+      title: "Three backends, two servers, nine decisions.",
+      label: "Architecture decisions written down",
+      value: "9",
+      caption: "Engineering notes",
+    },
+  };
+  const v = variants[new URLSearchParams(location.search).get("v") || "fr"];
+  document.documentElement.lang = v.lang;
+  for (const key of ["title", "label", "value", "caption"]) {
+    document.getElementById(key).textContent = v[key];
+  }
+</script>
+</html>
