@@ -8,7 +8,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getDict(lang).status;
-const investHref = `mailto:contact@lehmora.com?subject=${encodeURIComponent(t.investSubject)}`;
+const investHref = `mailto:hello@lehmora.com?subject=${encodeURIComponent(t.investSubject)}`;
 ---
 
 <Section id="status" label={t.label} title={t.title}>
@@ -24,7 +24,7 @@ const investHref = `mailto:contact@lehmora.com?subject=${encodeURIComponent(t.in
 		<h3>{t.contactTitle}</h3>
 		<p>{t.contactText}</p>
 		<div class="contact__actions">
-			<a class="btn btn--solid" href="mailto:contact@lehmora.com">{t.ctaMail}</a>
+			<a class="btn btn--solid" href="mailto:hello@lehmora.com">{t.ctaMail}</a>
 			<a class="btn btn--ghost" href={investHref}>{t.ctaInvest}</a>
 		</div>
 	</div>

@@ -238,7 +238,7 @@ export const fr = {
     ],
     contactTitle: "Nous écrire",
     contactText: "Vous investissez, construisez ou opérez dans la finance communautaire ou l'éducation en Afrique ? Écrivez-nous.",
-    ctaMail: "contact@lehmora.com",
+    ctaMail: "hello@lehmora.com",
     ctaInvest: "Parler investissement",
     investSubject: "Relation investisseurs",
   },

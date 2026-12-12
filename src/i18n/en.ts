@@ -240,7 +240,7 @@ export const en: Dict = {
     ],
     contactTitle: "Write to us",
     contactText: "Do you invest in, build or operate community finance or education in Africa? Write to us.",
-    ctaMail: "contact@lehmora.com",
+    ctaMail: "hello@lehmora.com",
     ctaInvest: "Talk investment",
     investSubject: "Investor relations",
   },

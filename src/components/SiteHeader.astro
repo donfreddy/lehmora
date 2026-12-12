@@ -41,7 +41,7 @@ const current = (href: string) => (Astro.url.pathname === href ? "page" : undefi
 			<a class="header__lang" href={switchHref} hreflang={t.switchLang} lang={t.switchLang}>
 				{t.switchLabel}
 			</a>
-			<a class="header__contact" href="mailto:contact@lehmora.com">{t.contact}</a>
+			<a class="header__contact" href="mailto:hello@lehmora.com">{t.contact}</a>
 
 			<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel">
 				<span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
@@ -67,7 +67,7 @@ const current = (href: string) => (Astro.url.pathname === href ? "page" : undefi
 			</li>
 		</ul>
 	</nav>
-	<a class="btn btn--solid menu-panel__cta" href="mailto:contact@lehmora.com" style={`--i: ${links.length + 1}`}>{t.contact}</a>
+	<a class="btn btn--solid menu-panel__cta" href="mailto:hello@lehmora.com" style={`--i: ${links.length + 1}`}>{t.contact}</a>
 </div>
 
 <script>
