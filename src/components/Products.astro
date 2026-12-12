@@ -217,6 +217,7 @@ if (placeholders.length > 0 && import.meta.env.PROD) {
 		font-weight: 600;
 	}
 
+	.status--production::before,
 	.status--staging::before,
 	.status--dev::before {
 		content: "";
@@ -227,6 +228,11 @@ if (placeholders.length > 0 && import.meta.env.PROD) {
 		border: 1.5px solid var(--color-ink);
 		border-radius: 50%;
 		vertical-align: 0.05em;
+	}
+
+	/* Filled: live, used by real people. */
+	.status--production::before {
+		background: var(--color-ink);
 	}
 
 	/* Half-filled: running, but not in production. */

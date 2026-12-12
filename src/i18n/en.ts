@@ -189,11 +189,11 @@ export const en: Dict = {
       screens: {
         round: {
           caption: "The current round: who has paid, who still owes.",
-          alt: "Tallyno screen showing the current tontine round.",
+          alt: "Tallyno screen showing the current tontine round: 25,000 FCFA received out of 125,000, one payment to confirm.",
         },
         debts: {
-          caption: "The group's debts: who owes what, since when.",
-          alt: "Tallyno screen showing the debts of the group's members.",
+          caption: "Late payments in the group: who owes what, since when.",
+          alt: "Tallyno screen showing the group's members and a payment 25 days late.",
         },
       },
       screensLabel: "Tallyno screenshots, horizontally scrollable",
@@ -226,6 +226,7 @@ export const en: Dict = {
       },
     },
     statusLabels: {
+      production: "In production",
       staging: "In staging",
       dev: "In development",
     },
@@ -233,12 +234,13 @@ export const en: Dict = {
   status: {
     label: "Status",
     title: "Where we stand.",
-    updated: "Updated November 2026",
-    lead: "No product is in production yet. Famsub runs in staging; Tallyno and Payskool are in development.",
+    updated: "Updated December 2026",
+    lead: "Tallyno is in production, on Google Play. Famsub runs in staging; Payskool is in development.",
     nextTitle: "Next steps",
     next: [
       "Provision the studio's infrastructure and move Famsub and Tallyno deployments onto it.",
-      "Validate Famsub and Tallyno in staging, with anonymised data shaped like real traffic.",
+      "Publish Tallyno on the App Store.",
+      "Validate Famsub in staging, with anonymised data shaped like real traffic.",
     ],
     contactTitle: "Write to us",
     contactText: "Do you invest in, build or operate community finance or education in Africa? Write to us.",

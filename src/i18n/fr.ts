@@ -187,11 +187,11 @@ export const fr = {
       screens: {
         round: {
           caption: "Le tour en cours : qui a payé, qui doit encore.",
-          alt: "Écran de Tallyno montrant le tour de tontine en cours.",
+          alt: "Écran de Tallyno montrant le tour de tontine en cours : 25 000 FCFA reçus sur 125 000, un paiement à confirmer.",
         },
         debts: {
-          caption: "Les dettes du groupe : qui doit quoi, depuis quand.",
-          alt: "Écran de Tallyno montrant les dettes des membres du groupe.",
+          caption: "Les retards du groupe : qui doit quoi, depuis quand.",
+          alt: "Écran de Tallyno montrant les membres du groupe et un paiement en retard depuis 25 jours.",
         },
       },
       screensLabel: "Captures d'écran de Tallyno, défilables horizontalement",
@@ -224,6 +224,7 @@ export const fr = {
       },
     },
     statusLabels: {
+      production: "En production",
       staging: "En staging",
       dev: "En développement",
     },
@@ -231,12 +232,13 @@ export const fr = {
   status: {
     label: "État",
     title: "Où nous en sommes.",
-    updated: "Mis à jour en novembre 2026",
-    lead: "Aucun produit n'est encore en production. Famsub tourne en staging ; Tallyno et Payskool sont en développement.",
+    updated: "Mis à jour en décembre 2026",
+    lead: "Tallyno est en production, sur Google Play. Famsub tourne en staging ; Payskool est en développement.",
     nextTitle: "Prochaines étapes",
     next: [
       "Provisionner l'infrastructure du studio et y basculer les déploiements de Famsub et Tallyno.",
-      "Valider Famsub et Tallyno en staging, avec des données anonymisées au profil réel.",
+      "Publier Tallyno sur l'App Store.",
+      "Valider Famsub en staging, avec des données anonymisées au profil réel.",
     ],
     contactTitle: "Nous écrire",
     contactText: "Vous investissez, construisez ou opérez dans la finance communautaire ou l'éducation en Afrique ? Écrivez-nous.",

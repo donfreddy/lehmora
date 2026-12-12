@@ -3,7 +3,7 @@
  * checkable in the product's repository; copy lives in src/i18n.
  */
 export type ProductSlug = "famsub" | "tallyno" | "payskool" | "marge";
-export type ProductStatus = "staging" | "dev";
+export type ProductStatus = "production" | "staging" | "dev";
 
 export interface Product {
   slug: ProductSlug;
@@ -30,8 +30,8 @@ export const products: Product[] = [
   {
     slug: "tallyno",
     name: "Tallyno",
-    url: "https://tallyno.lehmora.com",
-    status: "dev",
+    url: "https://tallyno.com",
+    status: "production",
     holdsFunds: false,
     listed: true,
     stack: ["NestJS", "Prisma", "Flutter", "Nuxt"],
@@ -58,11 +58,9 @@ export const products: Product[] = [
 ];
 
 /**
- * Flagship screenshots. The files in public/screens are SVG placeholders:
- * capture the real screens at 1170 x 2532 (portrait phone), drop them in
- * public/screens and change `src` here (e.g. "/screens/tallyno-round.webp").
- * Set `width` and `height` to the real pixel size of each file: they give the
- * frame its ratio, so a 1080 x 2400 Android capture works too.
+ * Flagship screenshots: real app screens, cropped from the Tallyno mobile
+ * goldens (test/goldens/goldens/<name>/light_360.png). `width` and `height`
+ * are the real pixel size of each file: they give the frame its ratio.
  * Captions and alt text live in src/i18n.
  */
 export interface Screenshot {
@@ -73,8 +71,8 @@ export interface Screenshot {
 }
 
 export const flagshipScreens: Screenshot[] = [
-  { key: "round", src: "/screens/tallyno-round.svg", width: 1170, height: 2532 },
-  { key: "debts", src: "/screens/tallyno-debts.svg", width: 1170, height: 2532 },
+  { key: "round", src: "/screens/tallyno-round.webp", width: 720, height: 1400 },
+  { key: "debts", src: "/screens/tallyno-members.webp", width: 720, height: 1400 },
 ];
 
 /** What the studio actually shares across products, and who uses it. */
